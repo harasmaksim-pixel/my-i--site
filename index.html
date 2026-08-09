@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя IP-інформація</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 450px;
+      padding: 30px;
+      border-radius: 20px;
+      background: #1e1e1e;
+      box-shadow: 0 0 30px #000;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .info {
+      background: #292929;
+      padding: 15px;
+      border-radius: 12px;
+      line-height: 1.8;
+    }
+
+    .value {
+      color: #00ff88;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>🌐 Моя IP-інформація</h1>
+
+    <div class="info">
+      IP: <span class="value" id="ip">Завантаження...</span><br>
+      Країна: <span class="value" id="country">...</span><br>
+      Місто: <span class="value" id="city">...</span><br>
+      Провайдер: <span class="value" id="isp">...</span>
+    </div>
+  </div>
+
+  <script>
+    fetch("https://ipapi.co/json/")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("ip").textContent = data.ip || "Невідомо";
+        document.getElementById("country").textContent = data.country_name || "Невідомо";
+        document.getElementById("city").textContent = data.city || "Невідомо";
+        document.getElementById("isp").textContent = data.org || "Невідомо";
+      })
+      .catch(() => {
+        document.getElementById("ip").textContent = "Помилка";
+      });
+  </script>
+
+</body>
+</html>
